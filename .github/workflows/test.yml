@@ -1,0 +1,68 @@
+on: ["push"]
+
+name: Tests
+
+permissions:
+  contents: read
+
+# Adding another GitHub Action later:
+# 1. Put it in actions/<name>/ with its own package.json and tests (same layout as collector).
+# 2. Append <name> to jobs.test.strategy.matrix.action.
+# 3. Append the same <name> to jobs.coverage carryforward (comma-separated).
+# Example — after adding actions/other-action/:
+#   matrix.action: [collector, other-action]
+#   carryforward: collector,other-action
+
+jobs:
+  test:
+    name: ${{ matrix.action }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        action: [collector]
+    defaults:
+      run:
+        working-directory: actions/${{ matrix.action }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # 7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # 6.1.1
+        with:
+          package_json_file: actions/${{ matrix.action }}/package.json
+
+      - name: Install Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # 7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: actions/${{ matrix.action }}/pnpm-lock.yaml
+
+      - name: Run tests
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test:coverage
+
+      - name: Upload coverage
+        uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # 2.3.8
+        with:
+          file: actions/${{ matrix.action }}/coverage/lcov.info
+          base-path: actions/${{ matrix.action }}
+          flag-name: ${{ matrix.action }}
+          parallel: true
+
+  coverage:
+    name: Coveralls
+    needs: test
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Finish Coveralls
+        uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329 # 2.3.8
+        with:
+          parallel-finished: true
+          # Keep in sync with matrix.action. If a matrix leg is skipped, Coveralls
+          # reuses that flag's previous upload instead of dropping it from the total.
+          carryforward: collector
