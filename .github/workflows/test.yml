@@ -52,6 +52,7 @@ jobs:
           base-path: actions/${{ matrix.action }}
           flag-name: ${{ matrix.action }}
           parallel: true
+          coverage-reporter-version: v0.6.22
 
   coverage:
     name: Coveralls
@@ -66,3 +67,4 @@ jobs:
           # Keep in sync with matrix.action. If a matrix leg is skipped, Coveralls
           # reuses that flag's previous upload instead of dropping it from the total.
           carryforward: collector
+          coverage-reporter-version: v0.6.22
