@@ -32,9 +32,9 @@ permissions:
 
 jobs:
   pulseowl:
-    uses: PulseOwl/pulseowl-github-actions/.github/workflows/collector.yml@9ee56d8ea48494ab9ff364bb8cd230cbac77d0d4 # collector-v1.0.1
+    uses: PulseOwl/pulseowl-github-actions/.github/workflows/collector.yml@1a055bb3f9e15bfe6c18c9afab0bc623aecc1c44 # collector-v1.0.2
     with:
-      caller-version: "1.0.1"
-      reusable-workflow-pin: "9ee56d8ea48494ab9ff364bb8cd230cbac77d0d4"
+      caller-version: "1.0.2"
+      reusable-workflow-pin: "1a055bb3f9e15bfe6c18c9afab0bc623aecc1c44"
       audience: "pulseowl"
       pulseowl-env: ${{ inputs.pulseowl-env || '' }}

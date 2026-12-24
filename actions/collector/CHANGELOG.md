@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Added**: Support for tracking mode `repository_usage`.
 
+### [collector-v1.0.2] - 2026-12-24
+
+Caller workflow commit SHA: 1a055bb3f9e15bfe6c18c9afab0bc623aecc1c44
+
+- **Changed**: Updated the support contact in the caller workflow to `support@pulseowl.dev`.
+- **Changed**: Pinned `actions/checkout` to 7.0.1.
+- **Changed**: Upgraded collector dependencies, including `glob` from 13 to 15 and `zod` from 4.3 to 4.6.
+
 ### [collector-v1.0.1] - 2025-11-17
 
 Caller workflow commit SHA: 9ee56d8ea48494ab9ff364bb8cd230cbac77d0d4
