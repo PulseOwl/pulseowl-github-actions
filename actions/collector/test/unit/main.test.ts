@@ -1,22 +1,22 @@
 import * as core from "@actions/core";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ApiClient } from "../src/api-client";
-import { shouldFailOnError } from "../src/errors";
-import { scanFiles } from "../src/file-scanner";
+import { ApiClient } from "../../src/api-client";
+import { shouldFailOnError } from "../../src/errors";
+import { scanFiles } from "../../src/file-scanner";
 import {
   getEventTimestamp,
   getGithubContext,
   getOIDCToken,
-} from "../src/github-context";
-import { run } from "../src/main";
+} from "../../src/github-context";
+import { run } from "../../src/main";
 
 // Mock dependencies
 vi.mock("@actions/core");
-vi.mock("../src/api-client");
-vi.mock("../src/errors");
-vi.mock("../src/file-scanner");
-vi.mock("../src/github-context");
+vi.mock("../../src/api-client");
+vi.mock("../../src/errors");
+vi.mock("../../src/file-scanner");
+vi.mock("../../src/github-context");
 
 describe("main run function", () => {
   const mockOidcToken = "mock-oidc-token";

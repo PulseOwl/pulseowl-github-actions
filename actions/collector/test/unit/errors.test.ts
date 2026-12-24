@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { ApiError, ConfigurationError, shouldFailOnError } from "../src/errors";
+import { ApiError, ConfigurationError, shouldFailOnError } from "../../src/errors";
 
 describe("ApiError", () => {
   describe("constructor", () => {

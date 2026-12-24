@@ -6,7 +6,7 @@ import {
   getEventTimestamp,
   getGithubContext,
   getOIDCToken,
-} from "../src/github-context";
+} from "../../src/github-context";
 
 // Mock dependencies
 vi.mock("fs");

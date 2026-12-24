@@ -2,7 +2,7 @@ import * as core from "@actions/core";
 import * as zlib from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ApiClient } from "../src/api-client";
+import { ApiClient } from "../../src/api-client";
 
 vi.mock("@actions/core", () => ({
   warning: vi.fn(),
