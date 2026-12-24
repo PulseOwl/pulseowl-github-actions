@@ -4,6 +4,10 @@ export default defineConfig({
   test: {
     globals: true,
     environment: "node",
+    include: [
+      "test/unit/**/*.test.ts",
+      "test/integration/**/*.integration-test.ts",
+    ],
     coverage: {
       provider: "v8",
       reporter: ["text", "html"],
