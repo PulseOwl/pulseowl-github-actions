@@ -1,4 +1,4 @@
-# PulseOwl GitHub Actions
+# PulseOwl GitHub Actions [![Tests](https://github.com/PulseOwl/pulseowl-github-actions/actions/workflows/test.yml/badge.svg)](https://github.com/PulseOwl/pulseowl-github-actions/actions/workflows/test.yml)
 
 [PulseOwl](https://pulseowl.dev) automates software dependency maintenance. It tracks dependencies across your tech stack (runtimes, infrastructure, compute, third-party APIs, packages, and more) and delivers actionable alerts directly where your team works, like Slack or Discord.
 
