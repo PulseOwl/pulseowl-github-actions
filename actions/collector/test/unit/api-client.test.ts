@@ -137,6 +137,43 @@ describe("ApiClient", () => {
       // Verify fetch was never called since the loop never runs
       expect(global.fetch).not.toHaveBeenCalled();
     });
+
+    it("should abort the request when it exceeds the 15s timeout", async () => {
+      vi.useFakeTimers();
+      const abortSpy = vi.spyOn(AbortController.prototype, "abort");
+
+      (global.fetch as any).mockImplementation(
+        (_url: string, init: RequestInit) =>
+          new Promise((_resolve, reject) => {
+            init.signal?.addEventListener("abort", () => {
+              reject(
+                new DOMException("This operation was aborted", "AbortError"),
+              );
+            });
+          }),
+      );
+
+      const promise = client.fetchConfig({}, 1);
+      const assertion = expect(promise).rejects.toThrow(
+        "This operation was aborted",
+      );
+
+      await vi.advanceTimersByTimeAsync(14_999);
+      expect(abortSpy).not.toHaveBeenCalled();
+
+      await vi.advanceTimersByTimeAsync(1);
+      await assertion;
+
+      expect(abortSpy).toHaveBeenCalledTimes(1);
+      expect(global.fetch).toHaveBeenCalledTimes(1);
+      expect(global.fetch).toHaveBeenCalledWith(
+        expect.any(String),
+        expect.objectContaining({
+          signal: expect.any(AbortSignal),
+        }),
+      );
+      vi.useRealTimers();
+    });
   });
 
   describe("sendIngest", () => {
