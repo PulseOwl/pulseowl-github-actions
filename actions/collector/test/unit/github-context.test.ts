@@ -60,8 +60,16 @@ describe("github-context", () => {
     });
 
     it("should fallback to empty strings if environment variables are missing", () => {
-      // Unstub everything to ensure they are undefined
-      vi.unstubAllEnvs();
+      vi.stubEnv("GITHUB_REPOSITORY", "");
+      vi.stubEnv("GITHUB_REPOSITORY_ID", "");
+      vi.stubEnv("GITHUB_REPOSITORY_OWNER", "");
+      vi.stubEnv("GITHUB_REPOSITORY_OWNER_ID", "");
+      vi.stubEnv("GITHUB_RUN_ID", "");
+      vi.stubEnv("GITHUB_RUN_ATTEMPT", "");
+      vi.stubEnv("GITHUB_WORKFLOW", "");
+      vi.stubEnv("GITHUB_REF", "");
+      vi.stubEnv("GITHUB_SHA", "");
+      vi.stubEnv("GITHUB_ACTOR", "");
 
       const context = getGithubContext();
 
