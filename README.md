@@ -8,7 +8,7 @@
 
 ## Available Actions
 
-### Collector (`actions/collector`)
+### Collector (`actions/collector`) [![Coverage Status](https://coveralls.io/repos/github/PulseOwl/pulseowl-github-actions/badge.svg?branch=main)](https://coveralls.io/github/PulseOwl/pulseowl-github-actions?branch=main)
 
 The Collector action is built with Zero Trust principles. It securely sends minimal, user-selected files to the PulseOwl backend for analysis. This enables PulseOwl to track your dependencies, runtimes, third-party APIs, and cloud services across your entire tech stack without over-exposing your source code.
 
