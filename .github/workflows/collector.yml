@@ -39,7 +39,7 @@ jobs:
           lfs: false
 
       - name: Run PulseOwl collector
-        uses: PulseOwl/pulseowl-github-actions/actions/collector@c33b1f48110918a0b282728bb4aef168e1b859e8
+        uses: PulseOwl/pulseowl-github-actions/actions/collector@7293e5ea4cb724102ed5dd361cfb7a716605f6c8
         with:
           caller-version: ${{ inputs.caller-version }}
           reusable-workflow-pin: ${{ inputs.reusable-workflow-pin }}
