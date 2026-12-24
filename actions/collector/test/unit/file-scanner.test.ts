@@ -95,6 +95,27 @@ describe("file-scanner", () => {
       expect(fs.readFile).toHaveBeenCalledTimes(2);
     });
 
+    it("should fall back to process.cwd() when GITHUB_WORKSPACE is unset", async () => {
+      delete process.env.GITHUB_WORKSPACE;
+      const cwd = path.resolve("/current/working/dir");
+      vi.spyOn(process, "cwd").mockReturnValue(cwd);
+
+      vi.mocked(glob).mockImplementation(async (pattern) => {
+        if (pattern === "**/go.mod") return [];
+        return ["src/file1.ts"] as any;
+      });
+      vi.mocked(fs.readFile).mockResolvedValue("file content");
+
+      const results = await scanFiles(defaultRules);
+
+      expect(results).toHaveLength(1);
+      expect(results[0]?.path).toBe("src/file1.ts");
+      expect(fs.readFile).toHaveBeenCalledWith(
+        path.resolve(cwd, "src/file1.ts"),
+        "utf-8",
+      );
+    });
+
     it("should deduplicate overlapping files and aggregate rule IDs", async () => {
       const overlappingRules: ScanningRule[] = [
         { id: "rule-1", sourceFileGlobPatterns: ["src/**/*.ts"] },

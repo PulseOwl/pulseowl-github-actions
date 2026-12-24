@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { ApiError, ConfigurationError, shouldFailOnError } from "../../src/errors";
+import {
+  ApiError,
+  ConfigurationError,
+  shouldFailOnError,
+} from "../../src/errors";
 
 describe("ApiError", () => {
   describe("constructor", () => {
@@ -86,6 +90,12 @@ describe("shouldFailOnError", () => {
 
     it("should return true (fail) for ApiError without status code", () => {
       const error = new ApiError("Error without status");
+      expect(shouldFailOnError(error)).toBe(true);
+    });
+
+    it("should fall through to message-based handling for status codes outside 4xx and 5xx", () => {
+      // 2xx/3xx skip the HTTP status branches and use the error message / default
+      const error = new ApiError("Redirect", 301);
       expect(shouldFailOnError(error)).toBe(true);
     });
   });
