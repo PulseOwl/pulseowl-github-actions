@@ -3,6 +3,7 @@ import * as zlib from "node:zlib";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ApiClient } from "../../src/api-client";
+import { ConfigurationError } from "../../src/errors";
 
 vi.mock("@actions/core", () => ({
   warning: vi.fn(),
@@ -32,6 +33,28 @@ describe("ApiClient", () => {
     it("should set the correct base URL for production", () => {
       const prodClient = new ApiClient("", token);
       expect(prodClient).toBeDefined();
+    });
+
+    it.each(["staging", "dev", "pr-123", "a1"])(
+      "should accept env suffix %j",
+      (suffix) => {
+        expect(() => new ApiClient(suffix, token)).not.toThrow();
+      },
+    );
+
+    it.each([
+      "evil.com?",
+      "evil.com/",
+      "evil.com#",
+      "evil.com\\",
+      "x@evil.com",
+      "staging.evil",
+      "evil.com:443",
+      "../staging",
+      "staging ",
+      "Staging",
+    ])("should reject env suffix %j", (suffix) => {
+      expect(() => new ApiClient(suffix, token)).toThrow(ConfigurationError);
     });
   });
 

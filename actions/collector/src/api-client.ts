@@ -2,7 +2,7 @@ import * as core from "@actions/core";
 import * as zlib from "node:zlib";
 import pkg from "../package.json";
 
-import { ApiError } from "./errors";
+import { ApiError, ConfigurationError } from "./errors";
 import {
   CollectorConfigResponse,
   CollectorConfigResponseSchema,
@@ -10,12 +10,22 @@ import {
 
 const VERSION = pkg.version;
 
+// The suffix is interpolated into the hostname, so anything beyond a single
+// DNS-label charset could redirect the OIDC token to another host.
+const ENV_SUFFIX_PATTERN = /^[a-z0-9-]+$/;
+
 export class ApiClient {
   private baseUrl: string;
   private token: string;
   private userAgent: string;
 
   constructor(envSuffix: string, token: string) {
+    if (envSuffix && !ENV_SUFFIX_PATTERN.test(envSuffix)) {
+      throw new ConfigurationError(
+        "Invalid pulseowl-env: use only lowercase letters, numbers, and hyphens.",
+      );
+    }
+
     this.baseUrl = envSuffix
       ? `https://integrations-${envSuffix}.pulseowl.dev`
       : "https://integrations.pulseowl.dev";
