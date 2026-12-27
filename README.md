@@ -1,6 +1,6 @@
 # PulseOwl GitHub Actions [![Tests](https://github.com/PulseOwl/pulseowl-github-actions/actions/workflows/test.yml/badge.svg)](https://github.com/PulseOwl/pulseowl-github-actions/actions/workflows/test.yml)
 
-[PulseOwl](https://pulseowl.dev) automates software dependency maintenance. It tracks dependencies across your tech stack (runtimes, infrastructure, compute, third-party APIs, packages, and more) and delivers actionable alerts directly where your team works, like Slack or Discord.
+[PulseOwl](https://pulseowl.dev) automates software maintenance and security across your tech stack, including runtimes, cloud infrastructure, third-party APIs, software packages and more. It continuously monitors dependencies, uses AI agents to triage issues and automate remediation, while delivering actionable notifications directly to your teams in Slack.
 
 > **Note:** PulseOwl is currently in early access. You can apply for access on our [website](https://pulseowl.dev).
 
@@ -16,13 +16,13 @@ The Collector action is built with Zero Trust principles. It securely sends mini
 
 - Create a PulseOwl account and install the PulseOwl GitHub App.
   The app is used to link your PulseOwl workspace with a GitHub organization.
-  It requests minimal permissions (for example, listing organization repositories) and **does not** require read or write access to repository contents.
+  It requests minimal permissions (e.g. repository metadata) and **does not** require read or write access to repository contents.
 
-- Define tracking rules at the organization or repository level.
+- Define tracking rules at the organization or repository level in PulseOwl, such as "track container runtimes".
 
 - Install the [PulseOwl Collector workflow](https://github.com/PulseOwl/pulseowl-github-actions/blob/main/templates/workflows/collector/v1/pulseowl-collector.yml) to start tracking dependencies.
 
-Once installed, PulseOwl will start tracking dependencies.
+Once installed, PulseOwl will start tracking dependencies on the default branch. It monitors for issues such as end-of-life/deprecations and vulnerabilities, for more info, see [PulseOwl.dev](https://pulseowl.dev).
 
 #### Authentication
 
