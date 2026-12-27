@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Added**: Support for tracking mode `repository_usage`.
 
+### [collector-v1.0.3] - 2026-12-27
+
+Caller workflow commit SHA: 0e139290caf61cfc6aea7c930c1ea28aab465af0
+
+- **Security**: Reject `pulseowl-env` values that are not a single DNS label (lowercase letters, numbers, and hyphens), so the OIDC token cannot be sent to a host other than PulseOwl.
+- **Added**: Added SECURITY.md with the vulnerability reporting process and collector trust boundaries.
+
 ### [collector-v1.0.2] - 2026-12-24
 
 Caller workflow commit SHA: 1a055bb3f9e15bfe6c18c9afab0bc623aecc1c44
