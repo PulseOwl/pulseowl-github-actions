@@ -22219,11 +22219,13 @@ const IngestFileSchema = object({
 BaseRequestSchema.extend({ data: object({ files: array(IngestFileSchema) }) });
 // src/api-client.ts
 const VERSION = version$1;
+const ENV_SUFFIX_PATTERN = /^[a-z0-9-]+$/;
 var ApiClient = class {
 	baseUrl;
 	token;
 	userAgent;
 	constructor(envSuffix, token) {
+		if (envSuffix && !ENV_SUFFIX_PATTERN.test(envSuffix)) throw new ConfigurationError("Invalid pulseowl-env: use only lowercase letters, numbers, and hyphens.");
 		this.baseUrl = envSuffix ? `https://integrations-${envSuffix}.pulseowl.dev` : "https://integrations.pulseowl.dev";
 		this.token = token;
 		this.userAgent = `pulseowl-github-actions-collector/${VERSION}`;
