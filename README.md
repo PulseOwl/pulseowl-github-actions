@@ -27,3 +27,11 @@ Once installed, PulseOwl will start tracking dependencies on the default branch.
 #### Authentication
 
 The Collector action uses GitHub's OIDC (OpenID Connect) to authenticate securely with the PulseOwl backend. This means no long-lived secrets or API keys are required. Ensure that your workflow job has `id-token: write` permissions.
+
+## Security & Support
+
+To report a security concern see [SECURITY.md](.github/SECURITY.md), if you have questions about this integration or want general support please reach out to [support@pulseowl.dev](mailto:support@pulseowl.dev).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
