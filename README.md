@@ -1,6 +1,6 @@
 # PulseOwl GitHub Actions [![Tests](https://github.com/PulseOwl/pulseowl-github-actions/actions/workflows/test.yml/badge.svg)](https://github.com/PulseOwl/pulseowl-github-actions/actions/workflows/test.yml)
 
-[PulseOwl](https://pulseowl.dev) automates software maintenance and security across your tech stack, including runtimes, cloud infrastructure, third-party APIs, software packages and more. It continuously monitors dependencies, uses AI agents to triage issues and automate remediation, while delivering actionable notifications directly to your teams in Slack.
+[PulseOwl](https://pulseowl.dev) automates software maintenance and security across your tech stack, from runtimes and cloud infrastructure to third-party APIs and packages. It continuously monitors dependencies, uses AI agents to triage and remediate issues, and delivers actionable notifications to teams in Slack. All maintenance and tech stack data is also available via MCP for your own agents and automations.
 
 > **Note:** PulseOwl is currently in early access. You can apply for access on our [website](https://pulseowl.dev).
 
